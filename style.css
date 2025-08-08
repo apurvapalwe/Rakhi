@@ -1,0 +1,215 @@
+body, html {
+    margin: 0; padding: 0;
+    height: auto;
+    min-height: 100vh;
+    width: 100vw;
+    font-family: 'Poppins', sans-serif;
+    background: #f9efe6;
+    display: flex;
+    justify-content: center;
+    position: relative;
+  }
+
+  /* Fixed animated texture background */
+  .texture-bg {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: url('images/goldenmandala.jpg') repeat;
+    background-size: 900px 900px;
+    opacity: 0.10;
+    animation: moveTexture 25s linear infinite;
+    z-index: 0;
+    filter: brightness(1.045) contrast(0.89);
+    pointer-events: none;
+  }
+  @keyframes moveTexture {
+    0% { background-position: 0 0; }
+    100% { background-position: 900px 900px; }
+  }
+
+  /* Corner decorative lines */
+  .corner-lines {
+    position: fixed;
+    border: 1px solid #8c4a17;
+    width: 30px;
+    height: 30px;
+    z-index: 2;
+  }
+  .top-left { top: 18px; left: 18px; border-right: none; border-bottom: none;}
+  .top-right { top: 18px; right: 18px; border-left: none; border-bottom: none;}
+  .bottom-left { bottom: 18px; left: 18px; border-right: none; border-top: none;}
+  .bottom-right { bottom: 18px; right: 18px; border-left: none; border-top: none;}
+
+  /* Main wrapper to center content and stack vertically */
+  .main-wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 750px;
+    width: 95vw;
+    margin: 48px 0 48px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+  }
+
+  /* Container with image on top and QR below */
+  .box-card {
+    background: radial-gradient(circle at center, transparent 55%);
+    border-radius: 24px;
+    border: 2.3px solid #d9a441;
+    box-shadow: 0 0 30px 0 #d9a44130, 0 0 8px 2px #fffbe9;
+    padding: 24px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .box-card img {
+    width: 100%;
+    max-width: 740px;
+    border-radius: 12px;
+    box-shadow: 0 2px 17px #d9a44133;
+    background: #fcf3e3;
+    margin-bottom: 24px;
+    display: block;
+  }
+
+  /* QR code container */
+  .qr-info {
+    background: radial-gradient(circle at center, transparent 55%);
+    width: 100%;
+    max-width: 400px;
+    padding: 24px 20px;
+    border: #f0dbb4 solid 1px;
+    margin-top: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .qr-title {
+    font-size: 1.05rem;
+    color: #b87320;
+    margin-bottom: 12px;
+    font-weight: 400;
+    text-shadow: 0 2px 12px #fffbeccc, 0 1px 6px #d9a44166;
+  }
+
+  #qrcode {
+    width: 170px;
+    height: 170px;
+    padding: 6px;
+    margin-bottom: 10px;
+  }
+  p {
+    font-size: 1.2em;
+    color: #8c4a17;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    text-align: center;
+    margin-bottom: 16px;
+  }
+  h3 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.5em;
+    color: #b87320;;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-align: center;
+    margin-bottom: 16px;
+  }
+  .qr-desc {
+    font-size: 1.1em;
+    color: #8c4a17;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    text-align: center;
+  }
+  .gif {
+    width: 100%;
+    max-width: 200px;
+    margin-top: 30px;
+  }
+  footer {
+    margin-top: 24px;
+    font-size: 0.9em;
+    color: rgb(231, 217, 172);
+    font-weight: 500;
+    text-align: center;
+    letter-spacing: 0.02em;
+  }
+
+  /* Responsive adjustments for various widths */
+  @media (max-width: 900px) {
+    .main-wrap {
+      max-width: 600px;
+      width: 90vw;
+      margin: 32px 0 32px 0;
+    }
+    .box-card img {
+      max-width: 100%;
+      height: auto;
+      margin-bottom: 20px;
+    }
+    .qr-info {
+      max-width: 90%;
+      padding: 20px 16px;
+      margin-top: 2rem;
+    }
+    #qrcode {
+      width: 140px !important;
+      height: 140px !important;
+      padding: 5px;
+    }
+    .qr-title {
+      font-size: 1.8rem;
+    }
+    h3 {
+      font-size: 2em;
+    }
+    p {
+      font-size: 1.1em;
+    }
+  }
+  @media (max-width: 600px) {
+    .main-wrap {
+      max-width: 100%;
+      width: 95vw;
+      margin: 24px 0 24px 0;
+    }
+    .box-card {
+      padding: 16px 12px;
+    }
+    .qr-info {
+      max-width: 100%;
+      padding: 16px 12px;
+      margin-top: 1.8rem;
+    }
+    h3 {
+      font-size: 1.7rem;
+    }
+    p {
+      font-size: 1em;
+    }
+    #qrcode {
+      width: 110px !important;
+      height: 110px !important;
+    }
+  }
+  @media (max-width: 400px) {
+    .qr-title {
+      font-size: 1.5rem;
+    }
+    h3 {
+      font-size: 1.3rem;
+    }
+    p {
+      font-size: 0.9em;
+    }
+    #qrcode {
+      width: 90px !important;
+      height: 90px !important;
+    }
+  }
